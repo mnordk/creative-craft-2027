@@ -233,7 +233,9 @@ body.in-retning .rback{float:right;margin-left:1rem}
 body.in-retning .count{margin:0 0 .7rem}
 body.in-retning .tabrow{margin-bottom:.9rem}
 body.in-retning .rhead{margin-bottom:.7rem}
-.wl{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;align-items:start;margin-top:1rem}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:1.25rem;align-items:start;margin-top:1rem}
+.wld{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 .55rem;padding:.1rem .65rem .1rem .55rem;border-radius:999px;background:#222;color:#ddd;font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums}
+.wld svg{display:block;flex:0 0 auto}
 .wlc{display:flex;flex-direction:column;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:28px;overflow:hidden}
 .wlc[hidden]{display:none}
 .wlc .yt{position:relative;display:block;width:100%;padding:0;border:0;background:#000;aspect-ratio:16/9;cursor:pointer;overflow:hidden}
@@ -280,9 +282,10 @@ body.in-retning .rhead{margin-bottom:.7rem}
 .wlg{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .wlt h3{margin:.2rem 0 .5rem;font-size:1.25rem}
 .wlt p{margin:.5rem 0;font-size:.97rem}
-@media (max-width:800px){.wl{grid-template-columns:1fr}}
+
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
 .bar button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:transparent;color:var(--fg);padding:.35rem 1rem;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}
+.bar[hidden]{display:none}
 .bar button:hover{border-color:var(--fg)}
 .bar button[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);font-weight:700}
 .count{color:var(--muted);font-size:.9rem;margin:0 0 1.2rem}
@@ -302,21 +305,20 @@ details.tips{margin:0 0 1.4rem}
 .rcard:hover{border-color:var(--fg)}
 .rcard .thumb{aspect-ratio:auto;min-height:0;height:100%}
 .rcard .thumb.ph{font-size:2.2rem;letter-spacing:-.03em;background:radial-gradient(circle,#2a5a1e 1.6px,transparent 2.2px) 0 0/16px 16px,#050505}
-.rbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(14,14,14,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--cline)}
-.rbar[hidden]{display:none}
-.rbar-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.rtabsbar{margin:0 0 14px}
+.rstage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px}
+.rstage .rtrack{min-width:0}
 .rarrow{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;transition:border-color .2s,background .2s}
 .rarrow:hover{border-color:var(--fg);background:rgba(255,255,255,.06)}
 .rarrow svg{width:20px;height:20px;display:block}
-.rtabs{position:relative;flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rtabs{position:relative;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .rtabs::-webkit-scrollbar{display:none}
 .rtabs button:first-child{margin-left:auto}
 .rtabs button:last-child{margin-right:auto}
 .rtabs button{flex:0 0 auto;font:inherit;font-size:.95rem;line-height:1.2;white-space:nowrap;border:1px solid transparent;background:none;color:var(--muted);padding:.5rem .95rem;border-radius:999px;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .rtabs button:hover{color:var(--fg)}
 .rtabs button[aria-selected=true]{color:#0b0b0b;background:var(--fg);font-weight:700}
-body.has-rbar main{padding-bottom:7rem}
-@media (max-width:800px){.rcard{grid-template-columns:1fr;min-height:0}.rcard .thumb{min-height:0;aspect-ratio:16/9;height:auto}.rbar{padding-left:10px;padding-right:10px}.rarrow{width:36px;height:36px}}
+@media (max-width:800px){.rcard{grid-template-columns:1fr;min-height:0}.rcard .thumb{min-height:0;aspect-ratio:16/9;height:auto}.rstage{grid-template-columns:minmax(0,1fr)}.rarrow{display:none}}
 .rbody{display:flex;flex-direction:column;justify-content:center;gap:.9rem;padding:2rem 2.2rem}
 .rbody strong{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.02em;color:var(--fg)}
 .rbody .sum{color:var(--fg);opacity:.88;font-size:1.15rem;line-height:1.6}
@@ -356,6 +358,9 @@ details.grp{background:none;border:0;border-top:1px solid var(--line);border-rad
 .grp>summary{padding:1rem 0;font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
 .grp>summary .n{font-weight:400;font-size:.9rem;color:var(--muted)}
 .grp .grid{margin:0 0 1.8rem}
+details.gsec{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0 0 1.2rem;margin:0}.gsec[hidden]{display:none}
+.gsec>summary{padding:1rem 0;font-weight:700;font-size:1.3rem;letter-spacing:-.02em;cursor:pointer}.gsec>summary .n{font-weight:400;font-size:.9rem;color:var(--muted)}
+.gtxt{margin:0 0 1rem;max-width:62ch}.gempty{opacity:.7;margin:0 0 1rem}.gempty[hidden]{display:none}.gbar{margin:0 0 1.1rem}.gbar[hidden]{display:none}
 .card a{display:flex;flex-direction:column;height:100%;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:24px;overflow:hidden;color:var(--fg);text-decoration:none;transition:transform .2s,border-color .2s}
 .card a:hover{border-color:var(--fg);transform:translateY(-3px);color:var(--fg)}
 .thumb{position:relative;aspect-ratio:16/9;background:#050505;overflow:hidden}
@@ -370,6 +375,9 @@ details.grp{background:none;border:0;border-top:1px solid var(--line);border-rad
 .card a:hover .tag{transform:rotate(-3deg)}
 main [style*="236fa1"],main [style*="#236fa1"]{color:var(--fg)!important}
 .t-ai{--tb:#330000;--tc:#ff9a00}.t-ps{--tb:#001e36;--tc:#31a8ff}.t-id{--tb:#49021f;--tc:#ff4d7a}.t-ae{--tb:#00005b;--tc:#9999ff}
+.t-bl{--tb:#3a1d00;--tc:#ff8a1f}.t-lb{--tb:#06301a;--tc:#5fe08e}.t-lm{--tb:#06263b;--tc:#6cc3ff}.t-lo{--tb:#3b0b2a;--tc:#ff7ad1}
+.gstart{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.4rem;padding:1rem 1.2rem;border:1px solid var(--green);border-radius:14px;text-decoration:none;color:inherit}
+.gstart:hover{background:rgba(120,255,110,.07)}.gstart strong{display:block;color:var(--green)}.gstart span{opacity:.8}
 .t-fg{--tb:#24103f;--tc:#c29bff}.t-pr{--tb:#062b3e;--tc:#4fc0f5}.t-p5{--tb:#3d0b1c;--tc:#ff5c8a}.t-ai2{--tb:#33250a;--tc:#e8b84f}
 footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
 </style>
@@ -399,10 +407,18 @@ footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
 </ul>
 <h3>After Effects (motion design og animation)</h3>
 <ul>
+<li><strong><a href="https://www.figma.com/blog/introducing-figma-motion/" target="_blank" rel="noopener">Figma Motion</a></strong>: Animation direkte i Figma: skift en frame til Motion-tilstand, og tidslinjen dukker op. Du sætter keyframes på position, skala, rotation og gennemsigtighed, bruger færdige animationsstile (fade, move, scale) og eksporterer MP4, GIF, SVG eller WebM. Oplagt, hvis dit design allerede ligger i Figma.<br /><span class="m">Pris: Gratis for studerende via Figma Education; Starter-planen har begrænset eksport &middot; Til: Browser og Figma-appen &middot; Pas p&aring;: Stadig i &aring;ben beta (lanceret juni 2026), og ikke en afl&oslash;ser for hele After Effects. God til UI, illustrationer og korte loops, men uden After Effects&#39; effekter og videocompositing. Tjek priser og vilk&aring;r, f&oslash;r du v&aelig;lger.</span></li>
 <li><strong><a href="https://jitter.video/" target="_blank" rel="noopener">Jitter</a></strong>: Motion design i browseren med animationspresets, skabeloner og import fra Figma. Hurtig vej til animerede ikoner og korte loops. Eksporterer video, GIF og Lottie.<br /><span class="m">Pris: Gratis plan med ubegrænsede kladder, men kun 3 filer i dit workspace, eksport i 720p og 30 fps og med Jitters vandmærke; betalte planer giver HD og ingen vandmærke &middot; Til: Browser &middot; Pas på: Ikke en afløser for hele After Effects, men god til ikoner, UI og korte loops. Tjek priser og vilkår, før du vælger.</span></li>
 <li><strong><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve (Fusion)</a></strong>: Nodebaseret motion graphics og compositing, samt klip og farve i samme program.<br /><span class="m">Pris: Gratis version; betalt Studio &middot; Til: Mac, Windows, Linux &middot; Pas på: Nodebaseret arbejdsgang, meget anderledes end After Effects' tidslinje.</span></li>
 <li><strong><a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a></strong>: 3D, animation og compositing, også 2D med Grease Pencil.<br /><span class="m">Pris: Gratis og open source &middot; Til: Mac, Windows, Linux &middot; Pas på: Stejlt læringsforløb.</span></li>
 <li><strong><a href="https://cavalry.studio/en/" target="_blank" rel="noopener">Cavalry</a></strong>: Procedurel 2D-animation og motion design med tekstanimation.<br /><span class="m">Pris: Gratis for privatpersoner (kræver en gratis Canva-konto); gratis for studerende via Canva Education &middot; Til: Mac, Windows</span></li>
+</ul>
+<h3>Premiere Pro (videoklip og redigering)</h3>
+<ul>
+<li><strong><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve</a></strong>: Professionelt klip, farve, lyd og motion graphics i ét program. Det mest komplette gratis alternativ.<br /><span class="m">Pris: Gratis version; betalt Studio &middot; Til: Mac, Windows, Linux &middot; Pas p&aring;: Mange funktioner og en tung installation, s&aring; computeren skal kunne f&oslash;lge med.</span></li>
+<li><strong><a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a></strong>: Hurtigt og enkelt klip med skabeloner, effekter og automatiske undertekster. God til korte videoer til sociale medier.<br /><span class="m">Pris: Gratis grundversion; betalte funktioner i CapCut Pro &middot; Til: Browser, Mac, Windows, mobil &middot; Pas p&aring;: Nogle funktioner og eksportvalg ligger bag betaling. Tjek priser og vilk&aring;r, f&oslash;r du v&aelig;lger.</span></li>
+<li><strong><a href="https://www.apple.com/final-cut-pro/" target="_blank" rel="noopener">Final Cut Pro</a></strong>: Apples klipprogram med magnetisk tidslinje. Hurtigt og stabilt p&aring; Mac.<br /><span class="m">Pris: Betalt engangsk&oslash;b, med gratis pr&oslash;veperiode &middot; Til: Mac &middot; Pas p&aring;: Kun Mac, og tidslinjen fungerer anderledes end i Premiere Pro.</span></li>
+<li><strong><a href="https://kdenlive.org/" target="_blank" rel="noopener">Kdenlive</a></strong>: Gratis og open source klipprogram med flere spor, effekter og titler.<br /><span class="m">Pris: Gratis og open source &middot; Til: Windows, Mac, Linux &middot; Pas p&aring;: Mindre poleret og mindre stabilt end de store programmer.</span></li>
 </ul>
 <h3>Dimension (3D og mockups)</h3>
 <ul>

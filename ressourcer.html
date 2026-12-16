@@ -233,7 +233,9 @@ body.in-retning .rback{float:right;margin-left:1rem}
 body.in-retning .count{margin:0 0 .7rem}
 body.in-retning .tabrow{margin-bottom:.9rem}
 body.in-retning .rhead{margin-bottom:.7rem}
-.wl{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;align-items:start;margin-top:1rem}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:1.25rem;align-items:start;margin-top:1rem}
+.wld{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 .55rem;padding:.1rem .65rem .1rem .55rem;border-radius:999px;background:#222;color:#ddd;font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums}
+.wld svg{display:block;flex:0 0 auto}
 .wlc{display:flex;flex-direction:column;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:28px;overflow:hidden}
 .wlc[hidden]{display:none}
 .wlc .yt{position:relative;display:block;width:100%;padding:0;border:0;background:#000;aspect-ratio:16/9;cursor:pointer;overflow:hidden}
@@ -280,9 +282,10 @@ body.in-retning .rhead{margin-bottom:.7rem}
 .wlg{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .wlt h3{margin:.2rem 0 .5rem;font-size:1.25rem}
 .wlt p{margin:.5rem 0;font-size:.97rem}
-@media (max-width:800px){.wl{grid-template-columns:1fr}}
+
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
 .bar button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:transparent;color:var(--fg);padding:.35rem 1rem;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}
+.bar[hidden]{display:none}
 .bar button:hover{border-color:var(--fg)}
 .bar button[aria-pressed=true]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg);font-weight:700}
 .count{color:var(--muted);font-size:.9rem;margin:0 0 1.2rem}
@@ -302,21 +305,20 @@ details.tips{margin:0 0 1.4rem}
 .rcard:hover{border-color:var(--fg)}
 .rcard .thumb{aspect-ratio:auto;min-height:0;height:100%}
 .rcard .thumb.ph{font-size:2.2rem;letter-spacing:-.03em;background:radial-gradient(circle,#2a5a1e 1.6px,transparent 2.2px) 0 0/16px 16px,#050505}
-.rbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(14,14,14,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--cline)}
-.rbar[hidden]{display:none}
-.rbar-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.rtabsbar{margin:0 0 14px}
+.rstage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px}
+.rstage .rtrack{min-width:0}
 .rarrow{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;transition:border-color .2s,background .2s}
 .rarrow:hover{border-color:var(--fg);background:rgba(255,255,255,.06)}
 .rarrow svg{width:20px;height:20px;display:block}
-.rtabs{position:relative;flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rtabs{position:relative;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .rtabs::-webkit-scrollbar{display:none}
 .rtabs button:first-child{margin-left:auto}
 .rtabs button:last-child{margin-right:auto}
 .rtabs button{flex:0 0 auto;font:inherit;font-size:.95rem;line-height:1.2;white-space:nowrap;border:1px solid transparent;background:none;color:var(--muted);padding:.5rem .95rem;border-radius:999px;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .rtabs button:hover{color:var(--fg)}
 .rtabs button[aria-selected=true]{color:#0b0b0b;background:var(--fg);font-weight:700}
-body.has-rbar main{padding-bottom:7rem}
-@media (max-width:800px){.rcard{grid-template-columns:1fr;min-height:0}.rcard .thumb{min-height:0;aspect-ratio:16/9;height:auto}.rbar{padding-left:10px;padding-right:10px}.rarrow{width:36px;height:36px}}
+@media (max-width:800px){.rcard{grid-template-columns:1fr;min-height:0}.rcard .thumb{min-height:0;aspect-ratio:16/9;height:auto}.rstage{grid-template-columns:minmax(0,1fr)}.rarrow{display:none}}
 .rbody{display:flex;flex-direction:column;justify-content:center;gap:.9rem;padding:2rem 2.2rem}
 .rbody strong{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.02em;color:var(--fg)}
 .rbody .sum{color:var(--fg);opacity:.88;font-size:1.15rem;line-height:1.6}
@@ -356,6 +358,9 @@ details.grp{background:none;border:0;border-top:1px solid var(--line);border-rad
 .grp>summary{padding:1rem 0;font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
 .grp>summary .n{font-weight:400;font-size:.9rem;color:var(--muted)}
 .grp .grid{margin:0 0 1.8rem}
+details.gsec{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0 0 1.2rem;margin:0}.gsec[hidden]{display:none}
+.gsec>summary{padding:1rem 0;font-weight:700;font-size:1.3rem;letter-spacing:-.02em;cursor:pointer}.gsec>summary .n{font-weight:400;font-size:.9rem;color:var(--muted)}
+.gtxt{margin:0 0 1rem;max-width:62ch}.gempty{opacity:.7;margin:0 0 1rem}.gempty[hidden]{display:none}.gbar{margin:0 0 1.1rem}.gbar[hidden]{display:none}
 .card a{display:flex;flex-direction:column;height:100%;background:url(noise.png) 0 0/256px 256px,var(--box);border:1px solid var(--cline);border-radius:24px;overflow:hidden;color:var(--fg);text-decoration:none;transition:transform .2s,border-color .2s}
 .card a:hover{border-color:var(--fg);transform:translateY(-3px);color:var(--fg)}
 .thumb{position:relative;aspect-ratio:16/9;background:#050505;overflow:hidden}
@@ -370,6 +375,9 @@ details.grp{background:none;border:0;border-top:1px solid var(--line);border-rad
 .card a:hover .tag{transform:rotate(-3deg)}
 main [style*="236fa1"],main [style*="#236fa1"]{color:var(--fg)!important}
 .t-ai{--tb:#330000;--tc:#ff9a00}.t-ps{--tb:#001e36;--tc:#31a8ff}.t-id{--tb:#49021f;--tc:#ff4d7a}.t-ae{--tb:#00005b;--tc:#9999ff}
+.t-bl{--tb:#3a1d00;--tc:#ff8a1f}.t-lb{--tb:#06301a;--tc:#5fe08e}.t-lm{--tb:#06263b;--tc:#6cc3ff}.t-lo{--tb:#3b0b2a;--tc:#ff7ad1}
+.gstart{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.4rem;padding:1rem 1.2rem;border:1px solid var(--green);border-radius:14px;text-decoration:none;color:inherit}
+.gstart:hover{background:rgba(120,255,110,.07)}.gstart strong{display:block;color:var(--green)}.gstart span{opacity:.8}
 .t-fg{--tb:#24103f;--tc:#c29bff}.t-pr{--tb:#062b3e;--tc:#4fc0f5}.t-p5{--tb:#3d0b1c;--tc:#ff5c8a}.t-ai2{--tb:#33250a;--tc:#e8b84f}
 footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
 </style>
@@ -378,31 +386,52 @@ footer{color:var(--muted);font-size:.9rem;margin-top:3rem}
 <header class="top"><div class="in"><a href="index.html" class="brand">Creative Craft</a><nav aria-label="Hovedmenu"><a href="opgaver.html">Opgaver</a><a href="creative-craft-watchlist.html">Watchlist</a><a href="vaerktoejer.html">Værktøjer</a><a href="ressourcer.html" aria-current="page">Ressourcer</a></nav></div></header>
 <main>
 <h1>Ressourcer</h1><p>Her er steder, hvor du kan finde skrifttyper, fotos, mockups og inspiration. Adobe-abonnementet følger med skrifttyper (Adobe Fonts) og stockfotos, men det kan du også finde gratis. Tjek altid licensen på det, du henter, især hvis dit arbejde bliver vist eller delt.</p>
+<details class="tips" id="licenser"><summary>Licenser: sådan tjekker du, hvad du må bruge</summary>
+<p>Næsten alt, du finder online, er lavet af nogen, der ejer det: fotografen, skriftdesigneren, illustratoren. En <strong>licens</strong> er reglerne for, hvad du må bruge det til. Den står ved download-knappen, nederst på siden eller i en fil, der hedder LICENSE eller License.txt. Tjek den, hver gang du bruger noget i dit arbejde, især hvis det bliver vist, delt eller trykt.</p>
+<p>Spørg dig selv om fire ting:</p>
+<ul>
+<li><strong>Må jeg bruge det?</strong> Uden en licens, der giver dig lov, må du som udgangspunkt ikke.</li>
+<li><strong>Må jeg bruge det kommercielt?</strong> Altså i arbejde, der giver penge, fx for en kunde.</li>
+<li><strong>Må jeg ændre det?</strong> Beskære, farvelægge, lave collage eller remixe.</li>
+<li><strong>Skal jeg kreditere?</strong> Skrive, hvem der har lavet det.</li>
+</ul>
+<p>De mest almindelige typer:</p>
+<ul>
+<li><strong>Royalty free (royaltyfri).</strong> Du betaler højst én gang og kan bruge filen igen og igen uden at betale pr. brug. Det betyder ikke, at den er gratis, og heller ikke, at der ingen regler er: du må fx typisk ikke videresælge selve filen.</li>
+<li><strong>Gratis at bruge, med egen licens</strong> (fx Unsplash og Pexels). Du må bruge billederne uden at betale, også i arbejde for andre, og som regel uden kreditering. Du må ikke sælge dem videre uændret.</li>
+<li><strong>Open source</strong> (fx skrifttyper på Google Fonts, ofte under SIL Open Font License). Du må bruge, dele og ændre, også kommercielt. Tjek licensen pr. skrifttype, for den kan variere.</li>
+<li><strong>Creative Commons (CC).</strong> En familie af licenser, hvor bogstaverne fortæller reglerne: <strong>BY</strong> = du skal kreditere skaberen. <strong>SA</strong> = det, du laver, skal deles på samme vilkår. <strong>NC</strong> = kun ikke-kommerciel brug. <strong>ND</strong> = du må ikke ændre værket (så kan du ikke bruge det i en collage). <strong>CC0</strong> = ingen krav overhovedet. Eksempel: CC BY-NC betyder kreditér og brug kun ikke-kommercielt. På Wikimedia Commons varierer licensen fra fil til fil.</li>
+<li><strong>Public domain (offentlig ejendom).</strong> Ophavsretten er udløbet eller opgivet. Du må bruge det frit.</li>
+<li><strong>Gratis til privat brug (personal use).</strong> Typisk skrifttyper og mockups, hvor du skal købe en licens, hvis det bruges i arbejde for andre eller kommercielt. Står der ikke tydeligt, at du må, så gå ud fra, at du ikke må.</li>
+<li><strong>Alle rettigheder forbeholdt (©).</strong> Gælder fx Behance, Dribbble, Fonts In Use, Pinterest og Google-billedsøgning. Her er værkerne gratis at se, men kun inspiration: du må ikke bruge dem i dit eget arbejde.</li>
+</ul>
+<p><strong>Kreditering</strong> kan skrives sådan: <em>Titel, af Skaber, Kilde, Licens</em>. Er du i tvivl, så find noget andet, eller spørg din underviser, før du bruger det.</p>
+</details>
 <h3>Skrifttyper</h3>
 <ul>
-<li><strong><a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a></strong>: Stort bibliotek af skrifttyper til både print og web; nemt at downloade familier.<br /><span class="m">Licens: tjek licens (open source-skrifttyper, tjek pr. skrift)</span></li>
-<li><strong><a href="https://www.fontshare.com" target="_blank" rel="noopener">Fontshare</a></strong>: Kuraterede, professionelt tegnede skrifttyper fra Indian Type Foundry, gode til plakater og overskrifter.<br /><span class="m">Licens: tjek licens</span></li>
-<li><strong><a href="https://velvetyne.fr" target="_blank" rel="noopener">Velvetyne</a></strong>: Fransk frit skriftstøberi med eksperimentelle og karakterfulde skrifttyper til plakater.<br /><span class="m">Licens: tjek licens</span></li>
+<li><strong><a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a></strong>: Stort bibliotek af skrifttyper til både print og web; nemt at downloade familier.</li>
+<li><strong><a href="https://www.fontshare.com" target="_blank" rel="noopener">Fontshare</a></strong>: Kuraterede, professionelt tegnede skrifttyper fra Indian Type Foundry, gode til plakater og overskrifter.</li>
+<li><strong><a href="https://velvetyne.fr" target="_blank" rel="noopener">Velvetyne</a></strong>: Fransk frit skriftstøberi med eksperimentelle og karakterfulde skrifttyper til plakater.</li>
 </ul>
 <h3>Fotos uden ophavsret</h3>
 <ul>
-<li><strong><a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></strong>: Kvalitetsfotos af høj æstetisk standard, gode som baggrund og til fotomanipulation.<br /><span class="m">Licens: tjek licens</span></li>
-<li><strong><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></strong>: Gratis fotos og videoer med god søgning og farvefilter.<br /><span class="m">Licens: tjek licens</span></li>
-<li><strong><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></strong>: Over 150 mio. frit brugbare filer, godt til historiske og dokumentariske billeder.<br /><span class="m">Licens: licens varierer pr. fil (nogle kræver kreditering)</span></li>
+<li><strong><a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></strong>: Kvalitetsfotos af høj æstetisk standard, gode som baggrund og til fotomanipulation.</li>
+<li><strong><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></strong>: Gratis fotos og videoer med god søgning og farvefilter.</li>
+<li><strong><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></strong>: Over 150 mio. frit brugbare filer, godt til historiske og dokumentariske billeder.</li>
 </ul>
 <h3>Mockups</h3>
 <ul>
-<li><strong><a href="https://www.mockupworld.co" target="_blank" rel="noopener">Mockup World</a></strong>: Gratis PSD-mockups og online generatorer til plakater, bøger, telefoner og skilte.<br /><span class="m">Licens: tjek licens</span></li>
-<li><strong><a href="https://free-mockup.com" target="_blank" rel="noopener">Free Mockup</a></strong>: Stor samling gratis mockups sorteret efter type: plakater, emballage, bøger, bannere m.m.<br /><span class="m">Licens: tjek licens</span></li>
-<li><strong><a href="https://mockups-design.com" target="_blank" rel="noopener">Mockups Design</a></strong>: Gratis mockups i studiestil til flyers, brochurer, bøger og papirvarer.<br /><span class="m">Licens: tjek licens</span></li>
+<li><strong><a href="https://www.mockupworld.co" target="_blank" rel="noopener">Mockup World</a></strong>: Gratis PSD-mockups og online generatorer til plakater, bøger, telefoner og skilte.</li>
+<li><strong><a href="https://free-mockup.com" target="_blank" rel="noopener">Free Mockup</a></strong>: Stor samling gratis mockups sorteret efter type: plakater, emballage, bøger, bannere m.m.</li>
+<li><strong><a href="https://mockups-design.com" target="_blank" rel="noopener">Mockups Design</a></strong>: Gratis mockups i studiestil til flyers, brochurer, bøger og papirvarer.</li>
 </ul>
 <h3>Inspiration og moodboards</h3>
 <ul>
 <li><strong><a href="https://www.cosmos.so" target="_blank" rel="noopener">Cosmos</a></strong>: Visuelt opdagelsesværktøj, hvor du samler billeder og video i moodboards.<br /><span class="m">Pris: tjek aktuel plan</span></li>
 <li><strong><a href="https://www.are.na" target="_blank" rel="noopener">Are.na</a></strong>: Samler og forbinder billeder, links og idéer i kanaler, ideel som moodboard.<br /><span class="m">Pris: gratis grundversion</span></li>
-<li><strong><a href="https://www.behance.net" target="_blank" rel="noopener">Behance</a></strong>: Adobes portfolieplatform med fulde designprojekter og case-forløb.<br /><span class="m">Gratis at se; værker er ophavsretsbeskyttede</span></li>
-<li><strong><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a></strong>: Korte designudsnit og detaljer, godt til stil og trends.<br /><span class="m">Gratis at se; værker er ophavsretsbeskyttede</span></li>
-<li><strong><a href="https://fontsinuse.com" target="_blank" rel="noopener">Fonts In Use</a></strong>: Arkiv over skrifttyper brugt i virkelige projekter, perfekt til typografisk inspiration.<br /><span class="m">Gratis at se; værker er ophavsretsbeskyttede</span></li>
+<li><strong><a href="https://www.behance.net" target="_blank" rel="noopener">Behance</a></strong>: Adobes portfolieplatform med fulde designprojekter og case-forløb.</li>
+<li><strong><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a></strong>: Korte designudsnit og detaljer, godt til stil og trends.</li>
+<li><strong><a href="https://fontsinuse.com" target="_blank" rel="noopener">Fonts In Use</a></strong>: Arkiv over skrifttyper brugt i virkelige projekter, perfekt til typografisk inspiration.</li>
 </ul>
 </main>
 </body>
